@@ -29,6 +29,20 @@ import static org.mockito.Mockito.when;
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class NasaPictureControllerTest {
 
+    private static final String APOD_JSON = """
+            [
+                {
+                    "title": "A Digital Lunar Eclipse",
+                    "date": "2022-05-19",
+                    "explanation": "<strong>Explanation:</strong> Description of <a href=\\"https://example.org\\">Picture</a>",
+                    "copyright": "<b> Image Credit &amp; Copyright: </b> Michael Cain",
+                    "url": "https://science.nasa.gov/image-article/apod-2022-may-19-a-digital-lunar-eclipse/",
+                    "hdurl": "https://apod.nasa.gov/apod/image/2205/TLE_2022-05-16-02-59-35s.jpg",
+                    "media_type": "image"
+                }
+            ]
+            """;
+
     private String jwtToken;
 
 
@@ -61,21 +75,11 @@ class NasaPictureControllerTest {
     @Test
     void getPictureOfTheDay() {
         //GIVEN
-        when(testWebClientConfig.exchangeFunction.exchange(any())).thenReturn(
+        when(testWebClientConfig.exchangeFunction.exchange(any())).thenAnswer(invocation ->
                 Mono.just(ClientResponse.create(HttpStatus.OK)
                         .header(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
-                        .body("""
-                                {
-                                    "title": "A Digital Lunar Eclipse",
-                                    "date": "2022-05-19",
-                                    "explanation": "Description of Picture",
-                                    "copyright": "Michael Cain",
-                                    "url": "https://apod.nasa.gov/apod/image/2205/TLE_2022-05-16-02-59-35s1024.jpg",
-                                    "hdurl": "https://apod.nasa.gov/apod/image/2205/TLE_2022-05-16-02-59-35s.jpg",
-                                    "media_type": "image",
-                                    "service_version": "v1"
-                                }
-                                """)
+                        .header("X-WP-Total", "11507")
+                        .body(APOD_JSON)
                         .build()));
         //WHEN
         NasaPicture actual = testClient.get()
@@ -93,10 +97,9 @@ class NasaPictureControllerTest {
                 .date("2022-05-19")
                 .explanation("Description of Picture")
                 .copyright("Michael Cain")
-                .url("https://apod.nasa.gov/apod/image/2205/TLE_2022-05-16-02-59-35s1024.jpg")
+                .url("https://apod.nasa.gov/apod/image/2205/TLE_2022-05-16-02-59-35s.jpg")
                 .hdurl("https://apod.nasa.gov/apod/image/2205/TLE_2022-05-16-02-59-35s.jpg")
                 .mediaType("image")
-                .serviceVersion("v1")
                 .build();
         assertEquals(expected, actual);
     }
@@ -104,21 +107,11 @@ class NasaPictureControllerTest {
     @Test
     void getRandomPicture() {
         //GIVEN
-        when(testWebClientConfig.exchangeFunction.exchange(any())).thenReturn(
+        when(testWebClientConfig.exchangeFunction.exchange(any())).thenAnswer(invocation ->
                 Mono.just(ClientResponse.create(HttpStatus.OK)
                         .header(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
-                        .body("""
-                                {
-                                    "title": "A Digital Lunar Eclipse",
-                                    "date": "2022-05-19",
-                                    "explanation": "Description of Picture",
-                                    "copyright": "Michael Cain",
-                                    "url": "https://apod.nasa.gov/apod/image/2205/TLE_2022-05-16-02-59-35s1024.jpg",
-                                    "hdurl": "https://apod.nasa.gov/apod/image/2205/TLE_2022-05-16-02-59-35s.jpg",
-                                    "media_type": "image",
-                                    "service_version": "v1"
-                                }
-                                """)
+                        .header("X-WP-Total", "11507")
+                        .body(APOD_JSON)
                         .build()));
 
         //WHEN
@@ -137,10 +130,9 @@ class NasaPictureControllerTest {
                 .date("2022-05-19")
                 .explanation("Description of Picture")
                 .copyright("Michael Cain")
-                .url("https://apod.nasa.gov/apod/image/2205/TLE_2022-05-16-02-59-35s1024.jpg")
+                .url("https://apod.nasa.gov/apod/image/2205/TLE_2022-05-16-02-59-35s.jpg")
                 .hdurl("https://apod.nasa.gov/apod/image/2205/TLE_2022-05-16-02-59-35s.jpg")
                 .mediaType("image")
-                .serviceVersion("v1")
                 .build();
         assertEquals(expected, actual);
     }
@@ -148,23 +140,11 @@ class NasaPictureControllerTest {
     @Test
     void getArchive() {
         //GIVEN
-        when(testWebClientConfig.exchangeFunction.exchange(any())).thenReturn(
+        when(testWebClientConfig.exchangeFunction.exchange(any())).thenAnswer(invocation ->
                 Mono.just(ClientResponse.create(HttpStatus.OK)
                         .header(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
-                        .body("""
-                                [
-                                {
-                                    "title": "A Digital Lunar Eclipse",
-                                    "date": "2022-05-19",
-                                    "explanation": "Description of Picture",
-                                    "copyright": "Michael Cain",
-                                    "url": "https://apod.nasa.gov/apod/image/2205/TLE_2022-05-16-02-59-35s1024.jpg",
-                                    "hdurl": "https://apod.nasa.gov/apod/image/2205/TLE_2022-05-16-02-59-35s.jpg",
-                                    "media_type": "image",
-                                    "service_version": "v1"
-                                }
-                                ]
-                                """)
+                        .header("X-WP-Total", "11507")
+                        .body(APOD_JSON)
                         .build()));
 
         //WHEN
@@ -183,10 +163,9 @@ class NasaPictureControllerTest {
                 .date("2022-05-19")
                 .explanation("Description of Picture")
                 .copyright("Michael Cain")
-                .url("https://apod.nasa.gov/apod/image/2205/TLE_2022-05-16-02-59-35s1024.jpg")
+                .url("https://apod.nasa.gov/apod/image/2205/TLE_2022-05-16-02-59-35s.jpg")
                 .hdurl("https://apod.nasa.gov/apod/image/2205/TLE_2022-05-16-02-59-35s.jpg")
                 .mediaType("image")
-                .serviceVersion("v1")
                 .build()
         );
         assertEquals(expected, actual);

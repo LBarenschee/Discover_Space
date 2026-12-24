@@ -16,7 +16,7 @@ export default function Picture({nasaPicture, makeFavourite, removeFavourite, fa
     return <div className={"picture"}>
         <p className={"title"}>{nasaPicture.title}</p>
 
-        <img className={"img"} src={nasaPicture.url} alt={""}/>
+        <img className={"img"} src={nasaPicture.url} alt={""} loading="lazy"/>
         {!favouriteEnabled?
         <button className="button" onClick={()=> makeFavourite(nasaPicture)}>Add Favourite</button>
             :
